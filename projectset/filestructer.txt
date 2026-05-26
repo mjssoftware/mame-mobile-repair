@@ -1,0 +1,192 @@
+mobile-repair-dashboard/
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   ├── database.js           # Database connection & initialization
+│   │   │   ├── env.js                # Environment variables validation
+│   │   │   └── logger.js             # Winston/Pino logger setup
+│   │   │
+│   │   ├── models/
+│   │   │   ├── Repair.js             # Repair model (ORM-like methods)
+│   │   │   ├── Customer.js           # Customer model (if separate)
+│   │   │   └── index.js              # Models barrel export
+│   │   │
+│   │   ├── controllers/
+│   │   │   ├── repairController.js   # Repair CRUD operations
+│   │   │   ├── customerController.js # Customer management
+│   │   │   └── dashboardController.js# Dashboard stats
+│   │   │
+│   │   ├── services/
+│   │   │   ├── repairService.js      # Business logic layer
+│   │   │   ├── notificationService.js # Email/SMS notifications
+│   │   │   └── reportService.js      # Generate reports
+│   │   │
+│   │   ├── routes/
+│   │   │   ├── v1/
+│   │   │   │   ├── repairRoutes.js   # Repair endpoints
+│   │   │   │   ├── customerRoutes.js # Customer endpoints
+│   │   │   │   └── dashboardRoutes.js # Dashboard endpoints
+│   │   │   ├── index.js              # Routes aggregator
+│   │   │   └── api.js                # API versioning setup
+│   │   │
+│   │   ├── middleware/
+│   │   │   ├── auth.js               # JWT authentication
+│   │   │   ├── validation.js         # Request validation (Joi/Yup)
+│   │   │   ├── errorHandler.js       # Global error handling
+│   │   │   ├── rateLimiter.js        # Rate limiting
+│   │   │   └── cors.js               # CORS configuration
+│   │   │
+│   │   ├── utils/
+│   │   │   ├── AppError.js           # Custom error class
+│   │   │   ├── catchAsync.js         # Async error wrapper
+│   │   │   ├── dateHelpers.js        # Date formatting utilities
+│   │   │   └── validators.js         # Common validation functions
+│   │   │
+│   │   ├── schemas/
+│   │   │   ├── repairSchema.js       # Joi validation schemas
+│   │   │   └── customerSchema.js     # Customer validation schemas
+│   │   │
+│   │   ├── constants/
+│   │   │   ├── statusCodes.js        # HTTP status codes
+│   │   │   ├── repairStatus.js       # Repair status enums
+│   │   │   └── errorMessages.js      # Error message constants
+│   │   │
+│   │   ├── jobs/                     # Background jobs (node-cron)
+│   │   │   ├── reminderJobs.js       # Auto reminders
+│   │   │   └── cleanupJobs.js        # Old data cleanup
+│   │   │
+│   │   ├── tests/
+│   │   │   ├── unit/
+│   │   │   │   ├── controllers/
+│   │   │   │   └── services/
+│   │   │   ├── integration/
+│   │   │   │   └── api.test.js
+│   │   │   └── fixtures/
+│   │   │       └── testData.js
+│   │   │
+│   │   └── server.js                 # Express app setup
+│   │
+│   ├── scripts/
+│   │   ├── seedDatabase.js           # Seed initial data
+│   │   ├── migrate.js                # Database migrations
+│   │   └── backupDatabase.js         # Backup utility
+│   │
+│   ├── logs/                         # Application logs (gitignored)
+│   │   ├── error.log
+│   │   └── combined.log
+│   │
+│   ├── .env.example                  # Environment variables template
+│   ├── .env                          # Actual env vars (gitignored)
+│   ├── .gitignore
+│   ├── .eslintrc.js                  # Linting configuration
+│   ├── .prettierrc                   # Code formatting
+│   ├── jest.config.js                # Testing configuration
+│   ├── package.json
+│   ├── package-lock.json
+│   └── README.md                     # Backend documentation
+│
+├── frontend/
+│   ├── public/
+│   │   ├── index.html                # Main HTML file
+│   │   ├── favicon.ico
+│   │   └── assets/
+│   │       ├── images/
+│   │       ├── icons/
+│   │       └── fonts/
+│   │
+│   ├── src/
+│   │   ├── css/
+│   │   │   ├── main.css              # Main styles
+│   │   │   ├── components/
+│   │   │   │   ├── navbar.css
+│   │   │   │   ├── form.css
+│   │   │   │   ├── table.css
+│   │   │   │   └── modal.css
+│   │   │   ├── pages/
+│   │   │   │   ├── dashboard.css
+│   │   │   │   ├── repairs.css
+│   │   │   │   └── customers.css
+│   │   │   ├── themes/
+│   │   │   │   ├── dark.css
+│   │   │   │   └── light.css
+│   │   │   ├── utils/
+│   │   │   │   ├── variables.css     # CSS custom properties
+│   │   │   │   └── mixins.css
+│   │   │   └── responsive.css        # Media queries
+│   │   │
+│   │   ├── js/
+│   │   │   ├── app.js                # Main app initialization
+│   │   │   ├── config/
+│   │   │   │   └── apiConfig.js      # API base URL, endpoints
+│   │   │   ├── services/
+│   │   │   │   ├── api.js            # Axios/fetch wrapper
+│   │   │   │   ├── repairService.js  # Repair API calls
+│   │   │   │   ├── customerService.js
+│   │   │   │   └── authService.js
+│   │   │   ├── controllers/          # Page controllers
+│   │   │   │   ├── dashboardController.js
+│   │   │   │   ├── repairController.js
+│   │   │   │   └── customerController.js
+│   │   │   ├── views/                # DOM manipulation
+│   │   │   │   ├── repairView.js
+│   │   │   │   ├── customerView.js
+│   │   │   │   └── dashboardView.js
+│   │   │   ├── models/               # Frontend data models
+│   │   │   │   ├── Repair.js
+│   │   │   │   └── Customer.js
+│   │   │   ├── utils/
+│   │   │   │   ├── formValidator.js  # Client-side validation
+│   │   │   │   ├── formatters.js     # Date, currency formatting
+│   │   │   │   ├── storage.js        # LocalStorage helpers
+│   │   │   │   ├── notifications.js  # Toast/alerts
+│   │   │   │   └── tableRenderer.js  # Dynamic table rendering
+│   │   │   ├── middleware/           # Client-side interceptors
+│   │   │   │   ├── authGuard.js
+│   │   │   │   └── errorInterceptor.js
+│   │   │   └── constants/
+│   │   │       ├── statusCodes.js
+│   │   │       └── repairStatus.js
+│   │   │
+│   │   └── webfonts/                 # Font files
+│   │
+│   ├── .gitignore
+│   ├── package.json                  # Frontend build tools (if using)
+│   └── README.md                     # Frontend documentation
+│
+├── database/
+│   ├── migrations/                   # SQL migration files
+│   │   ├── 001_create_repairs_table.sql
+│   │   ├── 002_create_customers_table.sql
+│   │   └── 003_add_indexes.sql
+│   ├── seeds/
+│   │   ├── 01_default_statuses.sql
+│   │   └── 02_sample_data.sql
+│   ├── backups/                      # Database backups (gitignored)
+│   └── repairs.db                    # SQLite database file (gitignored)
+│
+├── docker/                           # Docker configuration (optional)
+│   ├── Dockerfile.backend
+│   ├── Dockerfile.frontend
+│   └── docker-compose.yml
+│
+├── docs/
+│   ├── API.md                        # API documentation
+│   ├── DEPLOYMENT.md                 # Deployment guide
+│   └── DATABASE_SCHEMA.md            # Database schema docs
+│
+├── scripts/
+│   ├── setup.sh                      # Initial setup script
+│   ├── deploy.sh                     # Deployment script
+│   └── backup.sh                     # Database backup script
+│
+├── .github/
+│   └── workflows/                    # GitHub Actions CI/CD
+│       ├── node.js.yml
+│       └── deploy.yml
+│
+├── .env.example                      # Root env example
+├── .gitignore
+├── .editorconfig
+├── LICENSE
+└── README.md                         # Main project documentation

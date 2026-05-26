@@ -1,0 +1,21 @@
+{
+  "name": "mobile-repair-frontend",
+  "version": "1.0.0",
+  "description": "Mobile Repair Dashboard Frontend",
+  "main": "public/index.html",
+  "scripts": {
+    "start": "npx live-server public --port=3000",
+    "dev": "npx live-server public --port=3000 --watch",
+    "build": "echo 'No build step needed - static files'",
+    "lint": "eslint src/js",
+    "format": "prettier --write \"src/**/*.{js,css,html}\""
+  },
+  "keywords": ["repair", "dashboard", "mobile"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "eslint": "^8.42.0",
+    "prettier": "^2.8.8"
+  }
+}
